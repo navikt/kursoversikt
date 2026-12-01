@@ -56,7 +56,7 @@
         "@types/react": "^18.0.9",
         "@types/react-dom": "^18.0.4",
         "@types/react-router-dom": "^5.3.3",
-        "esbuild": "^0.14.39",
+        "esbuild": "^0.28.2",
         "esbuild-plugin-less": "^1.1.6",
         "npm-run-all": "*",
         "prettier": "2.6.2",
