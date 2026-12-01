@@ -17,7 +17,6 @@ import Sokeboks from './Sokeboks/Sokeboks';
 import { byggFilterTilURL, hentFilterFraUrl, hentSokFraUrl } from '../komponenter/urlLogikk';
 import Brodsmulesti from './Brodsmulesti/Brodsmulesti';
 import './Kursliste.less';
-import { logAmplitudeEvent } from '../utils/amplitude';
 import { KursListeContext } from '../utils/KursProvider';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -45,9 +44,6 @@ const KursListe: FunctionComponent = () => {
     const [filterState, setFilterState] = useState<FilterState>(
         hentFilterFraUrl(location.search)
     );
-
-    useEffect(()=>{ logAmplitudeEvent('sidevisning', {})}
-,[])
 
     useEffect(() => {
         navigate(byggFilterTilURL(filterState, sokeState), {replace: true});
@@ -102,7 +98,7 @@ const KursListe: FunctionComponent = () => {
                             updateSelected={fylke => setFilterState({...filterState, fylke})}
                         />
                         <Filter
-                            tittel="Type kurs"
+                            tittel="Type"
                             alternativer={lagFilterKriterier(aktiveKurs, 'type')}
                             selected={filterState.type}
                             updateSelected={type => setFilterState({...filterState, type})}
