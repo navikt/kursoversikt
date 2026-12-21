@@ -4,6 +4,7 @@ import {lessLoader} from "esbuild-plugin-less";
 esbuild.build({
     entryPoints: ['./src/index.jsx'],
     outdir: './build',
+    publicPath: '/kursoversikt/',
     bundle: true,
     sourcemap: true,
     minify: true,
